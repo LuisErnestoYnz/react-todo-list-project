@@ -24,7 +24,6 @@ export const App = () => {
   const addTodo = () => {
     // Si no se ha escrito nada en el input, no se agrega nada
     if(inputValue.length === 0) return;
-    console.log('Agregar tarea', inputValue);
 
     // Este objeto se debe de insertar en nuestro arreglo de todos
     const newTodo: Todo = {
@@ -38,11 +37,11 @@ export const App = () => {
     // setTodos((prev) => [...prev, newTodo]);
     // Limpiamos el input al agregar una tarea y dar click en el boton del plus o suma
     setInputValue('');
-
   };
 
   // Manejar la logica del checkbox (casilla de selección)
   const toggleTodo = (id: number) => {
+    // Se itera el arreglo todos 
     const updatedTodos = todos.map(todo => {
       // si el todo que itero es igual al todo que recibo
       if(todo.id === id) {
@@ -54,7 +53,6 @@ export const App = () => {
     });
     // Actualizar el estado para reflejar los cambios en la interfaz
     setTodos(updatedTodos);
-
   };
 
   // Maneja logica para eliminar una tarea (todo)
@@ -78,27 +76,31 @@ export const App = () => {
   const totalCount = todos.length;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 p-4">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-cyan-100 p-4">
+      {/* Titulo principal */}
       <div className="mx-auto max-w-2xl">
         <div className="mb-8 text-center">
           <h1 className="text-4xl font-bold text-slate-800 mb-2">
-            Lista de Tareas
+            To-do List
           </h1>
           <p className="text-slate-600">
-            Mantén tus tareas organizadas y consigue hacerlas
+            ¡Keep your tasks organized and get them done!
           </p>
         </div>
 
+        {/* Card donde esta el input  y boton + */}
         <Card className="mb-6 shadow-lg border-0 bg-white/80 backdrop-blur-sm">
           <CardContent className="p-6">
             <div className="flex gap-2">
+              {/* Input para escribir las tareas */}
               <Input
-                placeholder="Añade una nueva tarea..."
+                placeholder="Add a new task..."
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
                 onKeyDown={handleKeyPress}
-                className="flex-1 border-slate-200 focus:border-slate-400 focus:ring-slate-400"
+                className="flex-1 border-slate-100 focus:border-slate-100 focus:ring-slate-100"
               />
+              {/* button del + para agregar tareas */}
               <Button onClick={addTodo} className="bg-slate-800 hover:bg-slate-700 text-white px-4">
                 <Plus className="w-4 h-4" />
               </Button>
@@ -106,6 +108,7 @@ export const App = () => {
           </CardContent>
         </Card>
 
+        {/* Para mostrar barra de carga */}
         {totalCount > 0 && (
           <Card className="mb-6 shadow-lg border-0 bg-white/80 backdrop-blur-sm">
             <CardHeader className="pb-3">
@@ -122,7 +125,7 @@ export const App = () => {
               </div>
               <div className="w-full bg-slate-200 rounded-full h-2">
                 <div
-                  className="bg-gradient-to-r from-green-400 to-green-500 h-2 rounded-full transition-all duration-300 ease-out"
+                  className="bg-gradient-to-r from-blue-400 to-blue-500 h-2 rounded-full transition-all duration-300 ease-out"
                   style={{ width: `${(completedCount / totalCount) * 100}%` }}
                 />
               </div>
@@ -130,10 +133,11 @@ export const App = () => {
           </Card>
         )}
 
+        {/* Para agregar las tareas */}
         <Card className="shadow-lg border-0 bg-white/80 backdrop-blur-sm">
           <CardHeader>
             <CardTitle className="text-lg font-semibold text-slate-700">
-              Tareas
+              Tasks
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -142,9 +146,9 @@ export const App = () => {
                 <div className="w-16 h-16 mx-auto mb-4 bg-slate-100 rounded-full flex items-center justify-center">
                   <Check className="w-8 h-8 text-slate-400" />
                 </div>
-                <p className="text-slate-500 text-lg mb-2">No hay tareas</p>
+                <p className="text-slate-500 text-lg mb-2">There are no tasks</p>
                 <p className="text-slate-400 text-sm">
-                  Añade una tarea arriba para empezar
+                  Add a task above to get started
                 </p>
               </div>
             ) : (
@@ -157,10 +161,12 @@ export const App = () => {
                         : 'bg-white border-slate-200 hover:border-slate-300 hover:shadow-sm'
                       }`}
                   >
+                    {/* Checkbox o casilla de verificacion */}
                     <Checkbox
                       checked={todo.completed}
+                      // uso de la funcion toggleTodo
                       onCheckedChange={() => toggleTodo(todo.id)}
-                      className="data-[state=checked]:bg-green-500 data-[state=checked]:border-green-500"
+                      className="data-[state=checked]:bg-blue-500 data-[state=checked]:border-blue-500 cursor-pointer"
                     />
                     <span
                       className={`flex-1 transition-all duration-200 ${todo.completed
@@ -170,11 +176,12 @@ export const App = () => {
                     >
                       {todo.text}
                     </span>
+                    {/* Boton eliminar tarea */}
                     <Button
                       variant="ghost"
                       size="sm"
                       onClick={() => deleteTodo(todo.id)}
-                      className="text-slate-400 hover:text-red-500 hover:bg-red-50 h-8 w-8 p-0"
+                      className="text-slate-400 hover:text-red-500 hover:bg-red-50 h-8 w-8 p-0 cursor-pointer"
                     >
                       <Trash2 className="w-4 h-4" />
                     </Button>
